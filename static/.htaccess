@@ -1,0 +1,31 @@
+# MB Gesamtwerke – Server-Einstellungen (all-inkl / Apache)
+# Wird beim Deploy mit hochgeladen. Aenderungen hier, nicht auf dem Server.
+
+# Eigene Fehlerseite
+ErrorDocument 404 /404.html
+
+# Kein Verzeichnis-Listing
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http -> https (eine Weiterleitung, Pfad bleibt erhalten)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# Caching: Schriften und Bilder lange, HTML immer frisch.
+# CSS/JS tragen ?v=<Hash> in der Adresse und duerfen deshalb ebenfalls lange gecacht werden.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

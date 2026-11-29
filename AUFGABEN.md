@@ -5,8 +5,7 @@ Besprochene Änderungen. Umgesetzt wird erst auf Ansage („arbeite die Liste ab
 Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redaktionszugang, 3 Korrekturrunden + 1 Monat Pflege).
 
 ## Offen
-- [ ] http → https weiterleiten (und www, falls genutzt). Bevorzugt im KAS „SSL erzwingen“ bei der Subdomain, sonst per `.htaccess` mit 301-Weiterleitung. Danach prüfen: `http://mbgesamtwerke.lionify.de` leitet mit einer Weiterleitung auf `https://mbgesamtwerke.lionify.de/` weiter
-- [ ] Redaktionszugang einrichten (Pages CMS, Anleitung in README) und Kunden einladen. Dabei prüfen, ob Rich-Text-Felder als HTML gespeichert werden (Build kann HTML und einfaches Markdown)
+- [ ] Redaktionszugang einrichten (Pages CMS, Anleitung in README) und Kunden einladen. Braucht Svens Anmeldung bei app.pagescms.org mit dem GitHub-Konto. Dabei prüfen, ob Rich-Text-Felder als HTML gespeichert werden (Build kann HTML und einfaches Markdown)
 
 ### Mit dem Kunden zu klären
 - Texte zu den Leistungen sind aus der alten Seite abgeleitet und leicht ausformuliert → bestätigen oder ergänzen lassen
@@ -27,6 +26,10 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 - v2026.11.29: erste Version auf mbgesamtwerke.lionify.de (Design hell & hochwertig, Plus-Paket, zehn Seiten)
 
 ## Erledigt
+
+### Server-Einstellungen (29.11.2026, lokal, noch nicht live)
+- [x] `static/.htaccess`: http → https (301, Pfad bleibt), eigene 404-Seite „Knapp daneben“, kein Verzeichnis-Listing, Caching (HTML frisch, CSS/JS/Schriften 1 Jahr, Bilder 1 Monat)
+- [x] Mit lokalem Apache getestet. Nach dem Release live prüfen: `http://mbgesamtwerke.lionify.de/team/` → eine Weiterleitung auf https, unbekannte Adresse → „Knapp daneben“ mit Status 404
 
 ### Design hell & hochwertig + Plus-Paket (29.11.2026, live seit v2026.11.29)
 - [x] Drittes Design (Bauplan-Design gefiel nicht): warmes Off-White, Navy, Messing-Akzent, Serifenschrift Fraunces, Bogenfenster als Bildmotiv, runde Teamfotos

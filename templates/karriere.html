@@ -2,24 +2,24 @@
 {% import "partials/macros.html" as m %}
 {% block title %}Karriere | {{ site.kurzname }}{% endblock %}
 {% block content %}
-{{ m.page_hero("Karriere|bei MB", [(None, "Karriere")], seite.text) }}
-
+{{ m.page_hero("Karriere bei *MB*", [(None, "Karriere")], seite.text) }}
 <section class="section paper">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Offene Stellen</span>
-      <h2 class="h2" style="color:var(--navy)">{{ seite.titel }}</h2>
+      <span class="eyebrow">Offene Stellen</span>
+      <h2 class="title-l">{{ seite.titel }}</h2>
       <p>{{ seite.hinweis }}</p>
     </div>
-    {% for j in jobs %}{{ m.job_row(j) }}{% else %}
-    <p class="lead">Aktuell sind keine Stellen ausgeschrieben. Initiativbewerbungen nehmen wir gerne per E-Mail an <a href="mailto:{{ site.email }}">{{ site.email }}</a> entgegen.</p>
-    {% endfor %}
+    <div class="jobs">
+      {% for j in jobs %}{{ m.job_row(j) }}{% else %}
+      <p class="lead">Aktuell sind keine Stellen ausgeschrieben. Initiativbewerbungen nehmen wir gerne per E-Mail an <a href="mailto:{{ site.email }}">{{ site.email }}</a> entgegen.</p>
+      {% endfor %}
+    </div>
   </div>
 </section>
-
 {% if seite.bild %}
-<section class="white">
-  <div class="wrap"><figure data-wipe style="margin:0;aspect-ratio:21/9;overflow:hidden"><img src="{{ seite.bild }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure></div>
+<section class="paper" style="padding-bottom:clamp(84px,11vw,160px)">
+  <div class="wrap"><figure data-mask style="margin:0;aspect-ratio:21/9;border-radius:var(--radius);overflow:hidden"><img src="{{ seite.bild }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure></div>
 </section>
 {% endif %}
 {% endblock %}

@@ -2,18 +2,16 @@
   const root = document.documentElement;
   root.classList.remove('no-js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const lerp = (a, b, t) => a + (b - a) * t;
 
-  // ---------- Kopf: einblenden/ausblenden, Hintergrund ----------
+  // ---------- Kopf ----------
   const header = document.querySelector('.site-header');
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
-    header.classList.toggle('solid', y > 40);
+    header.classList.toggle('solid', y > 30);
     if (!document.body.classList.contains('menu-open')) {
-      header.classList.toggle('hide', y > 400 && y > lastY + 4);
-      if (y < lastY - 4) header.classList.remove('hide');
+      if (y > 500 && y > lastY + 4) header.classList.add('hide');
+      else if (y < lastY - 4) header.classList.remove('hide');
     }
     lastY = y;
   };
@@ -32,14 +30,25 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   // ---------- Einblenden ----------
-  const revealEls = document.querySelectorAll('[data-reveal], [data-wipe]');
+  const els = document.querySelectorAll('[data-reveal], [data-mask]');
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-    revealEls.forEach((el) => io.observe(el));
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach((el) => io.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add('in'));
+    els.forEach((el) => el.classList.add('in'));
+  }
+
+  // ---------- Bildwechsel im Bogenfenster ----------
+  const slides = document.querySelectorAll('.slides img');
+  if (slides.length > 1 && !reduce) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('on');
+    }, 5000);
   }
 
   // ---------- Statement: Woerter erscheinen beim Scrollen ----------
@@ -50,84 +59,43 @@
     const spans = statement.querySelectorAll('.w');
     const update = () => {
       const r = statement.getBoundingClientRect();
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.3)));
       const n = Math.round(p * spans.length);
-      spans.forEach((s, i) => s.classList.toggle('on', i < n));
+      spans.forEach((s, k) => s.classList.toggle('on', k < n));
     };
     addEventListener('scroll', update, { passive: true });
     update();
   }
 
-  // ---------- Leistungen: Bild folgt der Maus ----------
-  const floatBox = document.querySelector('.float-img');
-  if (floatBox && finePointer) {
-    const img = floatBox.querySelector('img');
-    let x = 0, y = 0, tx = 0, ty = 0, running = false;
-    const tick = () => {
-      x = lerp(x, tx, 0.18); y = lerp(y, ty, 0.18);
-      floatBox.style.left = `${x}px`; floatBox.style.top = `${y}px`;
-      if (running) requestAnimationFrame(tick);
-    };
-    document.querySelectorAll('.svc[data-img]').forEach((row) => {
-      row.addEventListener('mouseenter', (e) => {
-        img.src = row.dataset.img; tx = x = e.clientX + 180; ty = y = e.clientY;
-        floatBox.classList.add('show');
-        if (!running) { running = true; tick(); }
+  // ---------- Parallax und gestapelte Karten ----------
+  const para = [...document.querySelectorAll('[data-parallax]')];
+  const cards = [...document.querySelectorAll('.stack-card')];
+  const wide = matchMedia('(min-width: 861px)');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight;
+    para.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1
+      img.style.transform = `translate3d(0, ${(-p * 8).toFixed(2)}%, 0)`;
+    });
+    if (wide.matches) {
+      cards.forEach((card, k) => {
+        const next = cards[k + 1];
+        if (!next) { card.style.transform = ''; return; }
+        const gap = next.getBoundingClientRect().top - card.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, 1 - gap / card.offsetHeight));
+        card.style.transform = `scale(${(1 - p * 0.05).toFixed(4)})`;
+        card.style.filter = `brightness(${(1 - p * 0.08).toFixed(3)})`;
       });
-      row.addEventListener('mousemove', (e) => { tx = e.clientX + 180; ty = e.clientY; });
-      row.addEventListener('mouseleave', () => { floatBox.classList.remove('show'); running = false; });
-    });
-  }
-
-  // ---------- Horizontaler Bildstreifen ----------
-  const hs = document.querySelector('.hscroll');
-  if (hs) {
-    const track = hs.querySelector('.hscroll-track');
-    const bar = hs.querySelector('.hscroll-progress i');
-    const mq = matchMedia('(max-width: 860px)');
-    let dist = 0;
-    const size = () => {
-      if (mq.matches || reduce) { hs.style.height = ''; track.style.transform = ''; return; }
-      dist = Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft));
-      hs.style.height = `${innerHeight + dist}px`;
-      move();
-    };
-    const move = () => {
-      if (mq.matches || reduce) return;
-      const r = hs.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight || 1)));
-      track.style.transform = `translate3d(${-p * dist}px,0,0)`;
-      if (bar) bar.style.width = `${p * 100}%`;
-    };
-    addEventListener('resize', size);
-    addEventListener('scroll', move, { passive: true });
-    addEventListener('load', size);
-    size();
-  }
-
-  // ---------- Fadenkreuz-Cursor mit Koordinaten ----------
-  const cursor = document.querySelector('.cursor');
-  if (cursor && finePointer && !reduce) {
-    root.classList.add('has-cursor');
-    const ring = cursor.querySelector('.ring');
-    const dot = cursor.querySelector('.dot');
-    const xy = cursor.querySelector('.xy');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px,${my}px)`;
-      xy.style.transform = `translate(${mx}px,${my}px)`;
-      xy.textContent = `X ${String(Math.round(mx)).padStart(4, '0')}  Y ${String(Math.round(my + scrollY)).padStart(4, '0')}`;
-    });
-    const loop = () => {
-      rx = lerp(rx, mx, 0.2); ry = lerp(ry, my, 0.2);
-      ring.style.transform = `translate(${rx}px,${ry}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    document.addEventListener('mouseover', (e) => cursor.classList.toggle('hover', !!e.target.closest('a, button, .svc')));
-    document.addEventListener('mouseleave', () => (cursor.style.opacity = '0'));
-    document.addEventListener('mouseenter', () => (cursor.style.opacity = '1'));
+    }
+  };
+  if (!reduce && (para.length || cards.length)) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener('resize', frame);
+    frame();
   }
 
   // ---------- Team-Filter ----------

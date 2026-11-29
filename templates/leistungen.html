@@ -2,20 +2,18 @@
 {% import "partials/macros.html" as m %}
 {% block title %}Leistungen | {{ site.kurzname }}{% endblock %}
 {% block content %}
-{{ m.page_hero("Unsere|Leistungen", [(None, "Leistungen")], seite.einleitung) }}
-
+{{ m.page_hero("Unsere *Leistungen*", [(None, "Leistungen")], seite.einleitung) }}
 <section class="section paper">
   <div class="wrap">
     {% for l in seite.leistungen %}
-    <article id="leistung-{{ loop.index }}" class="svc-detail" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line-light);scroll-margin-top:90px">
-      <figure data-wipe style="margin:0;aspect-ratio:4/3;overflow:hidden;{% if loop.index is even %}order:2{% endif %}">
-        {% if l.bild %}<img src="{{ l.bild }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">{% endif %}
+    <article id="leistung-{{ loop.index }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(40px,6vw,80px) 0;scroll-margin-top:90px">
+      <figure class="arch" data-reveal style="margin:0;aspect-ratio:4/4.6;max-width:480px;{% if loop.index is even %}order:2;justify-self:end{% endif %}">
+        {% if l.bild %}<img src="{{ l.bild }}" alt="" loading="lazy">{% endif %}
       </figure>
-      <div data-reveal>
-        <span class="label">{{ l.kurz }}</span>
-        <h2 class="h2" style="color:var(--navy);margin:18px 0 22px;font-size:clamp(1.8rem,4vw,3.2rem)">{{ l.titel }}</h2>
-        <p class="lead" style="color:var(--muted)">{{ l.text }}</p>
-        <div class="dim ticks" style="margin-top:34px;max-width:420px"><span>punktgenau</span></div>
+      <div data-reveal style="--delay:.1s">
+        <span class="eyebrow">{{ l.kurz }}</span>
+        <h2 class="title-l">{{ l.titel }}</h2>
+        <p class="lead">{{ l.text }}</p>
       </div>
     </article>
     {% endfor %}

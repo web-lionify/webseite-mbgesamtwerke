@@ -80,10 +80,10 @@ content:
       - { name: hero_oberzeile, label: Oberzeile, type: string }
       - { name: hero_titel, label: Große Überschrift, type: string }
       - { name: hero_text, label: Text unter der Überschrift, type: text }
-      - { name: laufband, label: Laufband (Schlagworte), type: string, list: true }
+      - { name: hero_bilder, label: "Bilder im Bogenfenster (wechseln automatisch, mind. 700 px hoch)", type: image, list: true }
       - { name: statement, label: Großer Text beim Scrollen, type: text }
       - name: einblicke
-        label: Bilder im Bildstreifen
+        label: "Bildraster (4 Bilder)"
         type: object
         list: true
         fields:

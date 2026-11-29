@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -98,6 +99,12 @@ def datum_de(value):
     return f"{d.day}. {MONATE[d.month - 1]} {d.year}"
 
 
+def kursiv(text):
+    """*Wort* wird kursiv (Akzentfarbe) dargestellt, alles andere escaped."""
+    t = html.escape(str(text or ""))
+    return Markup(re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t))
+
+
 def initialen(name):
     return "".join(p[0] for p in name.split() if p)[:2].upper()
 
@@ -126,7 +133,7 @@ def build():
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(richtext=richtext, tel=tel, datum_de=datum_de, initialen=initialen)
+    env.filters.update(richtext=richtext, tel=tel, datum_de=datum_de, initialen=initialen, kursiv=kursiv)
     env.globals.update(
         site=site, asset=asset, jahr=date.today().year, news=news, jobs=jobs,
         nav=[
@@ -139,12 +146,14 @@ def build():
         ],
     )
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    shutil.copytree(STATIC, OUT)
+    # In einen eigenen Ordner bauen und erst am Ende austauschen,
+    # damit parallele Builds (Vorschau + manuell) sich nicht stoeren.
+    tmp = Path(tempfile.mkdtemp(prefix="_site-", dir=ROOT))
+    dest = tmp / "site"
+    shutil.copytree(STATIC, dest)
 
     def render(template, url, **ctx):
-        target = OUT / url.strip("/") / "index.html" if url != "/" else OUT / "index.html"
+        target = dest / url.strip("/") / "index.html" if url != "/" else dest / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(env.get_template(template).render(url=url, **ctx), encoding="utf-8")
 
@@ -162,15 +171,22 @@ def build():
         render("artikel.html", f"/aktuelles/{n['slug']}/", artikel=n)
     render("mediathek.html", "/mediathek/", seite=load("mediathek.json"))
     render("kontakt.html", "/kontakt/")
-    render("rechtlich.html", "/impressum/", titel="Impressum", inhalt=rechtliches["impressum"])
-    render("rechtlich.html", "/datenschutz/", titel="Datenschutzerklärung", inhalt=rechtliches["datenschutz"])
+    render("rechtlich.html", "/impressum/", titel="Impressum", inhalt=rechtliches["impressum"], impressum=True)
+    render("rechtlich.html", "/datenschutz/", titel="Datenschutzerklärung", inhalt=rechtliches["datenschutz"], impressum=False)
     render("404.html", "/404/")
-    shutil.move(str(OUT / "404" / "index.html"), str(OUT / "404.html"))
-    (OUT / "404").rmdir()
+    shutil.move(str(dest / "404" / "index.html"), str(dest / "404.html"))
+    (dest / "404").rmdir()
 
     robots = "User-agent: *\n" + ("Allow: /\n" if site.get("suchmaschinen_erlauben") else "Disallow: /\n")
-    (OUT / "robots.txt").write_text(robots, encoding="utf-8")
-    pages = len(list(OUT.rglob("*.html")))
+    (dest / "robots.txt").write_text(robots, encoding="utf-8")
+    pages = len(list(dest.rglob("*.html")))
+
+    old = None
+    if OUT.exists():
+        old = tmp / "alt"
+        OUT.rename(old)
+    dest.rename(OUT)
+    shutil.rmtree(tmp, ignore_errors=True)
     print(f"Gebaut: {pages} Seiten -> {OUT.relative_to(ROOT)}/")
 
 

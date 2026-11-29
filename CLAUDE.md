@@ -45,9 +45,11 @@ Secrets richtet `scripts/setup-secrets.sh` ein.
    **Achtung CMS:** Änderungen des Kunden im Redaktionszugang sind Commits auf `main` und gehen sofort live. Vor jedem Push deshalb `git pull --rebase`. Inhalte in `content/` nur ändern, wenn es zur Aufgabe gehört, damit wir dem Kunden nichts überschreiben.
 6. **Nachfragen.** Wenn lokal Commits liegen, die noch nicht auf `origin/main` (also nicht live) sind, regelmäßig fragen, ob veröffentlicht werden soll (`git log origin/main..main --oneline`).
 
-## Design „Bauplan“
+## Design (hell, ruhig, hochwertig)
 
-Dunkle Bauplan-Flächen mit Raster (`.dark.blueprint`), helle Inhaltsflächen (`.paper`, `.white`), Schrift Archivo (breit, `wdth` 118–125) + IBM Plex Mono für Beschriftungen (`.label`, `.mono`), Akzent `--signal`. Motiv aus dem Logo: Linie mit Punkt (Hero-Zeichnung, Kreis im Seitenkopf, Fadenkreuz-Cursor). Effekte: sich selbst zeichnende Hero-Zeichnung, Laufband, Wörter erscheinen beim Scrollen, Bild folgt der Maus in der Leistungsliste, horizontaler Bildstreifen, Seitenübergänge (View Transitions). Alles respektiert `prefers-reduced-motion`.
+Warmes Off-White (`--cream`, `--paper`), Navy aus dem Logo, Akzent Messing (`--brass`). Überschriften in Fraunces (Serif, `*Wort*` im CMS-Titel wird kursiv in Messing), Text in Manrope. Bildmotiv: Bogenfenster (`.arch`), runde Teamfotos. Effekte: Bildwechsel im Bogenfenster, Wörter erscheinen beim Scrollen, Leistungskarten stapeln sich beim Scrollen, Parallax im Bildraster, weiche Einblendungen, Seitenübergänge. Alles respektiert `prefers-reduced-motion`.
+
+**Footer:** nur Impressum, Datenschutz und „Webdesign by lionify.de“, sonst nichts. „Webdesign by lionify.de“ steht auch am Ende des Impressums (fest in `templates/rechtlich.html`, nicht im CMS).
 
 ## Design-Regeln (verbindlich, wie bei lionify)
 

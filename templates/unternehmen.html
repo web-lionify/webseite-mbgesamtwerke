@@ -2,49 +2,45 @@
 {% import "partials/macros.html" as m %}
 {% block title %}Unternehmen | {{ site.kurzname }}{% endblock %}
 {% block content %}
-{{ m.page_hero("Das|Unternehmen", [(None, "Unternehmen")], seite.einleitung) }}
+{{ m.page_hero("Das *Unternehmen*", [(None, "Unternehmen")], seite.einleitung) }}
 
 <section class="section paper">
-  <div class="wrap statement-row">
-    <span class="label">Über uns</span>
-    <div>
-      <h2 class="h2" style="color:var(--navy);max-width:18ch">{{ seite.titel }}</h2>
-      <div class="prose" style="margin-top:28px">{{ seite.text|richtext }}</div>
+  <div class="wrap split">
+    <div data-reveal>
+      <span class="eyebrow">Über uns</span>
+      <h2 class="title-l">{{ seite.titel }}</h2>
     </div>
+    <div class="prose" data-reveal style="--delay:.1s;padding-top:clamp(0px,4vw,60px)">{{ seite.text|richtext }}</div>
   </div>
 </section>
 
 {% if seite.bild %}
-<section class="white">
+<section class="paper">
   <div class="wrap">
-    <figure data-wipe style="margin:0;aspect-ratio:21/9;overflow:hidden"><img src="{{ seite.bild }}" alt="" style="width:100%;height:100%;object-fit:cover"></figure>
+    <figure data-mask style="margin:0;aspect-ratio:21/9;border-radius:var(--radius);overflow:hidden;position:relative"><img src="{{ seite.bild }}" alt="" data-parallax style="position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover"></figure>
   </div>
 </section>
 {% endif %}
 
-<section class="section white">
-  <div class="wrap">
-    <div class="split" data-reveal>
-      <div>
-        <span class="label">Sie möchten</span>
-        <p class="big" style="margin-top:22px">{{ seite.sie_moechten }}</p>
-      </div>
-      <div>
-        <span class="label">Wir bieten</span>
-        <ul class="checklist" style="margin-top:22px">
-          {% for punkt in seite.wir_bieten %}<li>{{ punkt }}</li>{% endfor %}
-        </ul>
-      </div>
+<section class="section paper">
+  <div class="wrap split">
+    <div data-reveal>
+      <span class="eyebrow">Sie möchten</span>
+      <p class="big">{{ seite.sie_moechten }}</p>
+    </div>
+    <div data-reveal style="--delay:.1s">
+      <span class="eyebrow">Wir bieten</span>
+      <ul class="ticks">{% for punkt in seite.wir_bieten %}<li>{{ punkt }}</li>{% endfor %}</ul>
     </div>
   </div>
 </section>
 
 {% if seite.video_id %}
-<section class="section dark blueprint">
+<section class="section cream">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Im Film</span>
-      <h2 class="h2">MB Gesamtwerke<br><span class="outline">in Bewegung</span></h2>
+      <span class="eyebrow">Im Film</span>
+      <h2 class="title-l">MB Gesamtwerke <em>in Bewegung</em></h2>
     </div>
     <div class="videos">
       {{ m.video_card({"titel": "Das Unternehmen", "youtube_id": seite.video_id, "vorschaubild": "/assets/uploads/videos/video-" ~ seite.video_id ~ ".jpg"}) }}

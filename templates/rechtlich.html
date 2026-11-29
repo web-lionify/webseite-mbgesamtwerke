@@ -3,8 +3,11 @@
 {% block title %}{{ titel }} | {{ site.kurzname }}{% endblock %}
 {% block content %}
 {{ m.page_hero(titel, [(None, titel)]) }}
-<section class="section white legal">
-  <div class="wrap"><div class="prose">{{ inhalt|richtext }}</div></div>
+<section class="section paper legal">
+  <div class="wrap"><div class="prose">
+    {{ inhalt|richtext }}
+    {% if impressum %}<p class="credit">Webdesign by <a href="https://lionify.de" target="_blank" rel="noopener">lionify.de</a></p>{% endif %}
+  </div></div>
 </section>
 {% endblock %}
 {% block cta %}{% endblock %}

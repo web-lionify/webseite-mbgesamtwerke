@@ -2,12 +2,10 @@
 {% import "partials/macros.html" as m %}
 {% block title %}Aktuelles | {{ site.kurzname }}{% endblock %}
 {% block content %}
-{{ m.page_hero("Aktuelles", [(None, "Aktuelles")], "Neuigkeiten, Projekte und Termine aus unserem Unternehmen.") }}
+{{ m.page_hero("*Aktuelles*", [(None, "Aktuelles")], "Neuigkeiten, Projekte und Termine aus unserem Unternehmen.") }}
 <section class="section paper">
-  <div class="wrap">
-    <div class="cards">
-      {% for n in news %}{{ m.news_card(n) }}{% else %}<p class="lead">Hier erscheinen bald die ersten Neuigkeiten.</p>{% endfor %}
-    </div>
-  </div>
+  <div class="wrap"><div class="cards">
+    {% for n in news %}{{ m.news_card(n) }}{% else %}<p class="lead">Hier erscheinen bald die ersten Neuigkeiten.</p>{% endfor %}
+  </div></div>
 </section>
 {% endblock %}

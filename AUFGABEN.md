@@ -27,15 +27,17 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 
 ## Erledigt
 
-### Neues Design „Bauplan“ + Plus-Paket (29.11.2026, lokal)
-- [x] Komplett neues Design: dunkle Bauplan-Flächen mit Raster, breite Archivo-Schrift, Beschriftungen in Mono wie auf einem Plan, Logo-Motiv Linie mit Punkt
-- [x] Effekte: Gebäude zeichnet sich beim Laden selbst, der Punkt fährt die Logo-Linie entlang und landet „punktgenau“; Laufband; Wörter erscheinen beim Scrollen; Bild folgt der Maus in der Leistungsliste; horizontaler Bildstreifen; Fadenkreuz-Cursor mit Koordinaten; Bild-Einblendungen; Seitenübergänge
+### Design hell & hochwertig + Plus-Paket (29.11.2026, lokal)
+- [x] Drittes Design (Bauplan-Design gefiel nicht): warmes Off-White, Navy, Messing-Akzent, Serifenschrift Fraunces, Bogenfenster als Bildmotiv, runde Teamfotos
+- [x] Effekte: Bildwechsel im Bogenfenster mit drehendem Siegel, Wörter erscheinen beim Scrollen, Leistungskarten stapeln sich, Parallax im Bildraster, weiche Einblendungen, Seitenübergänge
+- [x] Footer nur noch Impressum, Datenschutz, „Webdesign by lionify.de“; der Hinweis steht auch im Impressum
 - [x] Zehn Seiten: Start, Unternehmen, Leistungen, Team (mit Filter nach Bereich), Karriere (+ eigene Seite je Stelle), Aktuelles (+ eigene Seite je News), Mediathek, Kontakt, Impressum, Datenschutz; dazu eine 404-Seite
 - [x] Alle Inhalte als JSON in `content/`, Redaktionszugang vorbereitet (`.pages.yml`)
 - [x] Build mit Python/Jinja2, Deploy baut automatisch vor dem FTPS-Upload
 - [x] Schriften selbst gehostet, keine Cookies, YouTube erst nach Klick
 
-### Erstes neues Design (29.11.2026, ersetzt)
-- [x] One-Pager auf Basis von www.mbgesamtwerke.de (Commit 88f7ce8, durch „Bauplan“ ersetzt)
+### Verworfene Entwürfe (29.11.2026)
+- One-Pager im ersten Design (Commit 88f7ce8)
+- Design „Bauplan“, dunkel mit Raster (Commit c6274f4)
 
 - [x] Repo eingerichtet: Platzhalterseite, FTP-Deploy, Secrets-Script (29.11.2026)

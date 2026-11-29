@@ -7,13 +7,14 @@
   <title>{% block title %}{{ site.kurzname }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.firma }} aus Nordhorn: Generalunternehmer für Neu- und Erweiterungsbau von Einzelhandelsgeschäften, Fachmarktzentren und sozialen Einrichtungen. Punktgenau bauen.{% endblock %}">
   {% if not site.suchmaschinen_erlauben %}<meta name="robots" content="noindex">{% endif %}
-  <meta name="theme-color" content="#021428">
-  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ asset('/assets/css/style.css') }}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="{{ asset('/assets/js/main.js') }}" defer></script>
 </head>
-<body class="{% block bodyclass %}{% endblock %}">
+<body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-header">
@@ -37,54 +38,21 @@
   </main>
 
   {% block cta %}
-  <section class="cta dark blueprint">
-    <a class="wrap" href="/kontakt/">
-      <span class="label">Ihr Bauvorhaben</span>
-      <div class="cta-row">
-        <p class="display" style="margin:24px 0 0">Projekt<br><span class="outline">besprechen</span></p>
-        <span class="circle">{{ m.arrow_up() }}</span>
-      </div>
-    </a>
+  <section class="section navy cta">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Ihr Bauvorhaben</span>
+      <h2 class="title-l">Lassen Sie uns über Ihr <em>Projekt</em> sprechen.</h2>
+      <a class="btn" href="/kontakt/">Kontakt aufnehmen {{ m.arrow() }}</a>
+    </div>
   </section>
   {% endblock %}
 
-  <footer class="site-footer dark">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h2>{{ site.claim }}</h2>
-          <address>{{ site.firma }}<br>{{ site.strasse }}<br>{{ site.ort }}</address>
-        </div>
-        <div>
-          <h2>Kontakt</h2>
-          <ul>
-            <li><a href="{{ site.telefon|tel }}">{{ site.telefon }}</a></li>
-            <li>Fax {{ site.fax }}</li>
-            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Unternehmen</h2>
-          <ul>
-            {% for href, label in nav[:3] %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
-          </ul>
-        </div>
-        <div>
-          <h2>Mehr</h2>
-          <ul>
-            {% for href, label in nav[3:] %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
-            <li><a href="/kontakt/">Kontakt</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-word" aria-hidden="true">MB Gesamtwerke</p>
-      <div class="footer-bottom">
-        <span>© {{ jahr }} {{ site.firma }}</span>
-        <nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
-      </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+      <span class="made">Webdesign by <a href="https://lionify.de" target="_blank" rel="noopener">lionify.de</a></span>
     </div>
   </footer>
-
-  <div class="cursor" aria-hidden="true"><span class="ring"></span><span class="dot"></span><span class="xy"></span></div>
 </body>
 </html>

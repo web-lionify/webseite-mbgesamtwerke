@@ -2,12 +2,12 @@
 {% import "partials/macros.html" as m %}
 {% block title %}Seite nicht gefunden | {{ site.kurzname }}{% endblock %}
 {% block content %}
-{{ m.page_hero("Knapp|daneben.", [(None, "Nicht gefunden")], "Diese Seite gibt es nicht (mehr). Hier geht es punktgenau weiter:") }}
+{{ m.page_hero("Knapp *daneben*", [(None, "Nicht gefunden")], "Diese Seite gibt es nicht (mehr). Hier geht es weiter:") }}
 <section class="section paper">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px">
-    <a class="btn btn-dark" href="/">Startseite {{ m.arrow() }}</a>
-    <a class="btn btn-line" href="/team/" style="color:var(--navy)">Team</a>
-    <a class="btn btn-line" href="/kontakt/" style="color:var(--navy)">Kontakt</a>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px">
+    <a class="btn" href="/">Startseite {{ m.arrow() }}</a>
+    <a class="btn btn-ghost" href="/team/">Team</a>
+    <a class="btn btn-ghost" href="/kontakt/">Kontakt</a>
   </div>
 </section>
 {% endblock %}

@@ -4,15 +4,11 @@
 {% block description %}{{ artikel.teaser or artikel.titel }}{% endblock %}
 {% block content %}
 {{ m.page_hero(artikel.titel, [("/aktuelles/", "Aktuelles"), (None, artikel.datum|datum_de)]) }}
-<section class="section white">
+<section class="section paper">
   <div class="wrap">
-    {% if artikel.bild %}<figure class="article-hero-img" data-wipe><img src="{{ artikel.bild }}" alt=""></figure>{% endif %}
-    <div class="statement-row">
-      <span class="label">{{ artikel.datum|datum_de }}</span>
-      <div>
-        <div class="prose">{{ artikel.inhalt|richtext }}</div>
-        <a class="link-arrow" href="/aktuelles/" style="color:var(--navy);margin-top:30px">Alle Neuigkeiten {{ m.arrow_up() }}</a>
-      </div>
+    {% if artikel.bild %}<figure class="article-img" data-mask><img src="{{ artikel.bild }}" alt=""></figure>{% endif %}
+    <div class="prose" style="margin:0 auto">{{ artikel.inhalt|richtext }}
+      <p style="margin-top:40px"><a class="link" href="/aktuelles/">Alle Neuigkeiten {{ m.arrow() }}</a></p>
     </div>
   </div>
 </section>

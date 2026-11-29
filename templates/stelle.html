@@ -4,15 +4,14 @@
 {% block description %}{{ site.kurzname }} sucht: {{ job.titel }} {{ job.untertitel }}.{% endblock %}
 {% block content %}
 {{ m.page_hero(job.titel, [("/karriere/", "Karriere"), (None, "Stellenanzeige")], job.untertitel) }}
-
 <section class="section paper">
   <div class="wrap job-detail">
     <dl data-reveal>
       {% if job.schwerpunkt %}<dt>Schwerpunkt</dt><dd>{{ job.schwerpunkt }}</dd>{% endif %}
       {% if job.aufgaben %}<dt>Ihr Aufgabenbereich</dt><dd>{{ job.aufgaben }}</dd>{% endif %}
-      {% if job.angebote %}<dt>Wir bieten</dt><dd><ul class="checklist">{% for a in job.angebote %}<li>{{ a }}</li>{% endfor %}</ul></dd>{% endif %}
+      {% if job.angebote %}<dt>Wir bieten</dt><dd><ul class="ticks">{% for a in job.angebote %}<li>{{ a }}</li>{% endfor %}</ul></dd>{% endif %}
     </dl>
-    <aside class="apply-box marks dark" data-reveal style="--delay:.15s">
+    <aside class="apply-box" data-reveal style="--delay:.12s">
       <h2>Interesse?</h2>
       <p>{{ seite.text }}</p>
       <a class="btn" href="mailto:{{ job.bewerbung_email or site.email }}?subject={{ ('Bewerbung ' ~ job.titel)|urlencode }}">Jetzt bewerben {{ m.arrow() }}</a>

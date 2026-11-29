@@ -1,0 +1,56 @@
+name: Deploy
+
+# main-Branch -> mbgesamtwerke.lionify.de (Environment "production")
+# Kein Staging. Upload per FTPS, nur geaenderte Dateien.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://mbgesamtwerke.lionify.de
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secrets pruefen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_SERVER_DIR; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v fehlt im Environment production. Bitte scripts/setup-secrets.sh ausfuehren."
+              exit 1
+            fi
+          done
+          case "$FTP_SERVER_DIR" in
+            */) ;;
+            *) echo "::error::FTP_SERVER_DIR muss mit / enden (z. B. ./ oder /mbgesamtwerke.lionify.de/)"; exit 1 ;;
+          esac
+
+      # Vergleicht per Hash mit .ftp-deploy-sync-state.json auf dem Server
+      # und laedt nur neue/geaenderte Dateien hoch. Im Repo geloeschte Dateien
+      # werden auch auf dem Server geloescht; fremde Dateien (.htaccess vom KAS
+      # usw.) bleiben unangetastet.
+      - name: Upload per FTPS (nur geaenderte Dateien)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./public/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          log-level: standard

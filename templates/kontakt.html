@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Kontakt | {{ site.kurzname }}{% endblock %}
+{% block content %}
+{{ m.page_hero("Kontakt", [(None, "Kontakt")], "Sprechen wir über Ihr Bauvorhaben. Rufen Sie uns an oder schreiben Sie uns.") }}
+<section class="section dark">
+  <div class="wrap contact-grid">
+    <div data-reveal>
+      <span class="label">Direkt erreichen</span>
+      <ul class="contact-lines">
+        <li><span class="mono">Telefon</span><a href="{{ site.telefon|tel }}">{{ site.telefon }}</a></li>
+        <li><span class="mono">E-Mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><span class="mono">Fax</span><span>{{ site.fax }}</span></li>
+      </ul>
+      <p style="margin-top:30px;color:#9fb2cc">Ihre direkten Ansprechpartner finden Sie auf der Seite <a href="/team/" style="color:var(--signal-soft)">Team</a>.</p>
+    </div>
+    <div class="address-card marks" data-reveal style="--delay:.12s">
+      <h2>So finden Sie uns</h2>
+      <address>{{ site.firma }}<br>{{ site.strasse }}<br>{{ site.ort }}</address>
+      <a class="btn btn-dark" href="https://www.openstreetmap.org/search?query={{ (site.strasse ~ ', ' ~ site.ort)|urlencode }}" target="_blank" rel="noopener">Route planen {{ m.arrow_up() }}</a>
+      {% if site.downloads %}
+      <ul class="downloads">
+        {% for d in site.downloads %}
+        <li><a href="{{ d.datei }}" target="_blank" rel="noopener"><span class="pdf">PDF</span><span>{{ d.titel }}<small>{{ d.beschreibung }}</small></span>{{ m.download() }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block cta %}{% endblock %}

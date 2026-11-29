@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "mbgesamtwerke",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8090", "-d", "public"],
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["scripts/serve.py", "8090"],
       "port": 8090
     }
   ]

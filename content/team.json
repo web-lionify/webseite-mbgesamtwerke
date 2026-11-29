@@ -1,0 +1,130 @@
+{
+  "einleitung": "Feste Ansprechpartner von der Projektleitung bis auf die Baustelle.",
+  "gruppen": [
+    {
+      "name": "Geschäftsführung",
+      "personen": [
+        {
+          "name": "Georg Meinderink",
+          "rolle": "Geschäftsführung / Projektleitung",
+          "telefon": "0151 / 55114888",
+          "email": "gm@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/georg-meinderink.jpg"
+        },
+        {
+          "name": "Leon Meinderink",
+          "rolle": "Geschäftsführung / Projektleitung",
+          "telefon": "0151 / 55114887",
+          "email": "LM@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/leon-meinderink.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Projektleitung",
+      "personen": [
+        {
+          "name": "Jan Köster",
+          "rolle": "Projektleitung / Prokurist",
+          "telefon": "0151 / 55114884",
+          "email": "jk@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/jan-koester.jpg"
+        },
+        {
+          "name": "Martin Wolter",
+          "rolle": "Projektleitung / Prokurist",
+          "telefon": "0151 / 55114886",
+          "email": "mw@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/martin-wolter.jpg"
+        },
+        {
+          "name": "Florian Nienaber",
+          "rolle": "Projektleitung / Prokurist",
+          "telefon": "0151 / 55114889",
+          "email": "fn@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/florian-nienaber.jpg"
+        },
+        {
+          "name": "Guido Züwerink",
+          "rolle": "Projektleitung",
+          "telefon": "0151 / 55114892",
+          "email": "gz@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/guido-zuewerink.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Teamassistenz & Buchhaltung",
+      "personen": [
+        {
+          "name": "Frauke Meinderink",
+          "rolle": "Teamassistenz",
+          "telefon": "05921 / 78828-00",
+          "email": "fm@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/frauke-meinderink.jpg"
+        },
+        {
+          "name": "Bärbel Süwolto",
+          "rolle": "Teamassistenz",
+          "telefon": "05921 / 78828-00",
+          "email": "bs@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/baerbel-suewolto.jpg"
+        },
+        {
+          "name": "Jens Borg",
+          "rolle": "Buchhaltung",
+          "telefon": "05921 / 78828-12",
+          "email": "jb@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/jens-borg.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Baustelle",
+      "personen": [
+        {
+          "name": "Artur Kakol",
+          "rolle": "Baustellenkoordinator",
+          "telefon": "0151 / 55114882",
+          "email": "ak@mb-gesamtwerke.de",
+          "foto": ""
+        },
+        {
+          "name": "Waldemar Alberg",
+          "rolle": "Baustellenkoordinator",
+          "telefon": "0151 / 55114891",
+          "email": "wa@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/waldemar-alberg.jpg"
+        },
+        {
+          "name": "Karl Messerli",
+          "rolle": "Baustellenkoordinator",
+          "telefon": "0151 / 55114883",
+          "email": "km@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/karl-messerli.jpg"
+        },
+        {
+          "name": "Thomas Mers",
+          "rolle": "Baustellenkoordinator",
+          "telefon": "0151 / 55114885",
+          "email": "tm@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/thomas-mers.jpg"
+        },
+        {
+          "name": "André Becker",
+          "rolle": "Baustellenkoordinator",
+          "telefon": "0151 / 55200386",
+          "email": "ab@mb-gesamtwerke.de",
+          "foto": "/assets/uploads/team/andre-becker.jpg"
+        },
+        {
+          "name": "Heinz Snieders",
+          "rolle": "Platzmeister",
+          "telefon": "",
+          "email": "",
+          "foto": "/assets/uploads/team/heinz-snieders.jpg"
+        }
+      ]
+    }
+  ]
+}

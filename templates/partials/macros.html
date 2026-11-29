@@ -1,0 +1,69 @@
+{% macro arrow() %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>{% endmacro %}
+
+{% macro arrow_up() %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>{% endmacro %}
+
+{% macro download() %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>{% endmacro %}
+
+{# Kopf fuer Unterseiten: Brotkrumen, grosse Ueberschrift (Zeilen mit | trennen), Kreis mit Linie und Punkt #}
+{% macro page_hero(titel, crumbs=[], lead="", label="") %}
+<section class="page-hero dark blueprint">
+  <div class="ring" aria-hidden="true"><i></i></div>
+  <div class="wrap" style="position:relative">
+    <nav class="crumbs" aria-label="Brotkrumen">
+      <a href="/">MB</a>
+      {% for href, text in crumbs %}<span aria-hidden="true">/</span>{% if href %}<a href="{{ href }}">{{ text }}</a>{% else %}<span>{{ text }}</span>{% endif %}{% endfor %}
+    </nav>
+    <h1>{% for line in titel.split('|') %}<span class="line"><span{% if loop.index > 1 %} style="animation-delay:{{ (loop.index0 * 0.1)|round(2) }}s"{% endif %}>{{ line }}</span></span>{% endfor %}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro person_card(p) %}
+<article class="person marks">
+  <div class="photo">
+    {% if p.foto %}<img src="{{ p.foto }}" alt="{{ p.name }}" width="400" height="400" loading="lazy">{% else %}<span class="ini" aria-hidden="true">{{ p.name|initialen }}</span>{% endif %}
+  </div>
+  <h3>{{ p.name }}</h3>
+  <span class="role">{{ p.rolle }}</span>
+  <div class="contact">
+    {% if p.telefon %}<a href="{{ p.telefon|tel }}">{{ p.telefon }}</a>{% endif %}
+    {% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro news_card(n) %}
+<a class="card" href="/aktuelles/{{ n.slug }}/" data-reveal>
+  <div class="img">{% if n.bild %}<img src="{{ n.bild }}" alt="" loading="lazy">{% endif %}</div>
+  <div class="body">
+    <span class="mono">{{ n.datum|datum_de }}</span>
+    <h3>{{ n.titel }}</h3>
+    {% if n.teaser %}<p>{{ n.teaser }}</p>{% endif %}
+    <span class="more">Weiterlesen {{ arrow() }}</span>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro job_row(j) %}
+<a class="job-row" href="/karriere/{{ j.slug }}/" data-reveal>
+  <div>
+    <h3>{{ j.titel }}</h3>
+    <p>{{ j.untertitel }}</p>
+  </div>
+  <span class="arrow">{{ arrow() }}</span>
+</a>
+{% endmacro %}
+
+{% macro video_card(v) %}
+<figure class="video" data-reveal>
+  <div class="frame">
+    <button type="button" data-video="{{ v.youtube_id }}" data-title="{{ v.titel }}" aria-label="Video „{{ v.titel }}“ abspielen (lädt YouTube)">
+      {% if v.vorschaubild %}<img src="{{ v.vorschaubild }}" alt="" width="960" height="540" loading="lazy">{% endif %}
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span class="note">Beim Abspielen wird YouTube geladen</span>
+    </button>
+  </div>
+  <figcaption>{{ v.titel }} <a href="/datenschutz/#youtube">Hinweis zu YouTube</a></figcaption>
+</figure>
+{% endmacro %}

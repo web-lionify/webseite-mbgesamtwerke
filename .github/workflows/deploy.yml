@@ -1,7 +1,8 @@
 name: Deploy
 
 # main-Branch -> mbgesamtwerke.lionify.de (Environment "production")
-# Kein Staging. Upload per FTPS, nur geaenderte Dateien.
+# Kein Staging. Build (Python/Jinja2) -> _site/ -> Upload per FTPS, nur geaenderte Dateien.
+# Aenderungen aus dem Redaktionszugang (Pages CMS) sind Commits auf main und starten diesen Workflow.
 on:
   push:
     branches: [main]
@@ -39,6 +40,16 @@ jobs:
             *) echo "::error::FTP_SERVER_DIR muss mit / enden (z. B. ./ oder /mbgesamtwerke.lionify.de/)"; exit 1 ;;
           esac
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Build
+        run: |
+          pip install -r requirements.txt
+          python scripts/build.py
+
       # Vergleicht per Hash mit .ftp-deploy-sync-state.json auf dem Server
       # und laedt nur neue/geaenderte Dateien hoch. Im Repo geloeschte Dateien
       # werden auch auf dem Server geloescht; fremde Dateien (.htaccess vom KAS
@@ -51,6 +62,6 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           security: strict
-          local-dir: ./public/
+          local-dir: ./_site/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           log-level: standard

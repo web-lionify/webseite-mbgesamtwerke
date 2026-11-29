@@ -1,0 +1,23 @@
+{
+  "firma": "MB Gesamtwerke GmbH & Co. KG",
+  "kurzname": "MB Gesamtwerke",
+  "claim": "punktgenau bauen",
+  "strasse": "Hüsemanns Esch 3",
+  "ort": "48531 Nordhorn",
+  "telefon": "05921 / 78828-00",
+  "fax": "05921 / 78828-20",
+  "email": "info@mb-gesamtwerke.de",
+  "suchmaschinen_erlauben": false,
+  "downloads": [
+    {
+      "titel": "Freistellungsbescheinigung",
+      "beschreibung": "nach § 48b EStG",
+      "datei": "/assets/uploads/downloads/freistellungsbescheinigung-48b.pdf"
+    },
+    {
+      "titel": "Nachweis der Steuerschuldnerschaft",
+      "beschreibung": "des Leistungsempfängers nach § 13b UStG",
+      "datei": "/assets/uploads/downloads/nachweis-steuerschuldnerschaft-13b.pdf"
+    }
+  ]
+}

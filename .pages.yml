@@ -1,0 +1,182 @@
+# Redaktionszugang mit Pages CMS (https://app.pagescms.org)
+# Jede Aenderung im CMS ist ein Commit auf "main" und geht damit automatisch live.
+
+media:
+  input: static/assets/uploads
+  output: /assets/uploads
+
+content:
+  # ---------------- Sammlungen ----------------
+  - name: news
+    label: Aktuelles
+    type: collection
+    path: content/news
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view:
+      fields: [titel, datum, veroeffentlicht]
+      primary: titel
+      default:
+        sort: datum
+        order: desc
+    fields:
+      - { name: titel, label: Überschrift, type: string, required: true }
+      - { name: datum, label: Datum, type: date, required: true }
+      - { name: veroeffentlicht, label: Auf der Webseite zeigen, type: boolean, default: true }
+      - { name: bild, label: Bild, type: image }
+      - { name: teaser, label: Kurztext für die Übersicht, type: text }
+      - { name: inhalt, label: Text, type: rich-text }
+
+  - name: karriere
+    label: Stellenanzeigen
+    type: collection
+    path: content/karriere
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [titel, aktiv]
+      primary: titel
+    fields:
+      - { name: titel, label: "Stelle (z. B. Projektleiter (w/m/d))", type: string, required: true }
+      - { name: untertitel, label: Untertitel, type: string }
+      - { name: aktiv, label: Stelle ist offen (auf der Webseite zeigen), type: boolean, default: true }
+      - { name: schwerpunkt, label: Schwerpunkt, type: text }
+      - { name: aufgaben, label: Ihr Aufgabenbereich, type: text }
+      - { name: angebote, label: Wir bieten, type: string, list: true }
+      - { name: bewerbung_email, label: E-Mail für Bewerbungen, type: string }
+      - { name: reihenfolge, label: "Reihenfolge (kleinere Zahl steht weiter oben)", type: number }
+
+  # ---------------- Einzelne Seiten ----------------
+  - name: site
+    label: Firmendaten & Downloads
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: firma, label: Firmenname, type: string }
+      - { name: kurzname, label: Kurzname, type: string }
+      - { name: claim, label: Claim, type: string }
+      - { name: strasse, label: Straße, type: string }
+      - { name: ort, label: PLZ und Ort, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: fax, label: Fax, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: suchmaschinen_erlauben, label: Von Suchmaschinen finden lassen (erst nach dem Umzug auf mbgesamtwerke.de), type: boolean }
+      - name: downloads
+        label: Downloads (Kontaktseite)
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: beschreibung, label: Beschreibung, type: string }
+          - { name: datei, label: PDF-Datei, type: file }
+
+  - name: startseite
+    label: Startseite
+    type: file
+    path: content/startseite.json
+    format: json
+    fields:
+      - { name: hero_oberzeile, label: Oberzeile, type: string }
+      - { name: hero_titel, label: Große Überschrift, type: string }
+      - { name: hero_text, label: Text unter der Überschrift, type: text }
+      - { name: laufband, label: Laufband (Schlagworte), type: string, list: true }
+      - { name: statement, label: Großer Text beim Scrollen, type: text }
+      - name: einblicke
+        label: Bilder im Bildstreifen
+        type: object
+        list: true
+        fields:
+          - { name: bild, label: Bild, type: image }
+          - { name: text, label: Bildbeschreibung, type: string }
+
+  - name: unternehmen
+    label: Unternehmen
+    type: file
+    path: content/unternehmen.json
+    format: json
+    fields:
+      - { name: titel, label: Überschrift, type: string }
+      - { name: einleitung, label: Einleitung, type: string }
+      - { name: text, label: Text, type: rich-text }
+      - { name: sie_moechten, label: "„Sie möchten …“", type: text }
+      - { name: wir_bieten, label: Wir bieten, type: string, list: true }
+      - { name: bild, label: Bild, type: image }
+      - { name: video_id, label: "YouTube-Video (ID, z. B. SDBuY9hBvA0)", type: string }
+
+  - name: leistungen
+    label: Leistungen
+    type: file
+    path: content/leistungen.json
+    format: json
+    fields:
+      - { name: einleitung, label: Einleitung, type: text }
+      - name: leistungen
+        label: Leistungen
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: kurz, label: Stichwort, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: bild, label: Bild, type: image }
+
+  - name: team
+    label: Team
+    type: file
+    path: content/team.json
+    format: json
+    fields:
+      - { name: einleitung, label: Einleitung, type: string }
+      - name: gruppen
+        label: Bereiche
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Bereich, type: string }
+          - name: personen
+            label: Personen
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: rolle, label: Funktion, type: string }
+              - { name: telefon, label: Telefon, type: string }
+              - { name: email, label: E-Mail, type: string }
+              - { name: foto, label: "Foto (quadratisch)", type: image }
+
+  - name: karriere-seite
+    label: Karriere (Seitentext)
+    type: file
+    path: content/karriere-seite.json
+    format: json
+    fields:
+      - { name: titel, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: hinweis, label: Hinweis unter den Anzeigen, type: string }
+      - { name: bild, label: Bild, type: image }
+
+  - name: mediathek
+    label: Mediathek
+    type: file
+    path: content/mediathek.json
+    format: json
+    fields:
+      - { name: einleitung, label: Einleitung, type: string }
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: youtube_id, label: "YouTube-ID (Teil nach v= in der Adresse)", type: string }
+          - { name: vorschaubild, label: Vorschaubild, type: image }
+
+  - name: rechtliches
+    label: Impressum & Datenschutz
+    type: file
+    path: content/rechtliches.json
+    format: json
+    fields:
+      - { name: impressum, label: Impressum, type: rich-text }
+      - { name: datenschutz, label: Datenschutzerklärung, type: rich-text }

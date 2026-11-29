@@ -1,0 +1,29 @@
+{
+  "einleitung": "Als Generalunternehmer übernehmen wir Ihr Bauvorhaben schlüsselfertig, mit festen Ansprechpartnern vom ersten Gespräch bis zur Übergabe.",
+  "leistungen": [
+    {
+      "titel": "Einzelhandel & Fachmarktzentren",
+      "kurz": "Neu- und Erweiterungsbau",
+      "text": "Neu- und Erweiterungsbau von Einzelhandelsgeschäften und Fachmarktzentren. Wir kennen die Anforderungen an Verkaufsflächen und setzen Ihr Projekt termintreu um.",
+      "bild": "/assets/uploads/fotos/team-whiteboard.jpg"
+    },
+    {
+      "titel": "Soziale Einrichtungen",
+      "kurz": "Neubau",
+      "text": "Erstellung von sozialen Einrichtungen, bei denen Qualität, moderne Standards und Verlässlichkeit besonders zählen.",
+      "bild": "/assets/uploads/fotos/buero-innen.jpg"
+    },
+    {
+      "titel": "Wohnungs- und Sozialbauten",
+      "kurz": "Neu- und Erweiterungsbau",
+      "text": "Wohnungs- und Sozialbauten mit klaren Abläufen, transparenter Planung und hoher Ausführungsqualität.",
+      "bild": "/assets/uploads/fotos/planung-bildschirm.jpg"
+    },
+    {
+      "titel": "Schlüsselfertiges Bauen",
+      "kurz": "Alles aus einer Hand",
+      "text": "Ein Ansprechpartner für das gesamte Bauvorhaben: intelligente Lösungen, höchste Transparenz und Planungssicherheit während der gesamten Bauphase.",
+      "bild": "/assets/uploads/fotos/projektleitung.jpg"
+    }
+  ]
+}

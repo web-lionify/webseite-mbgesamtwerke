@@ -1,0 +1,15 @@
+{
+  "einleitung": "Bewegte Bilder aus unserem Unternehmen.",
+  "videos": [
+    {
+      "titel": "Das Unternehmen",
+      "youtube_id": "SDBuY9hBvA0",
+      "vorschaubild": "/assets/uploads/videos/video-SDBuY9hBvA0.jpg"
+    },
+    {
+      "titel": "Unser Anhänger unterwegs",
+      "youtube_id": "jrZocsNDmEI",
+      "vorschaubild": "/assets/uploads/videos/video-jrZocsNDmEI.jpg"
+    }
+  ]
+}

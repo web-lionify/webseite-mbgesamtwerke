@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}{{ artikel.titel }} | Aktuelles | {{ site.kurzname }}{% endblock %}
+{% block description %}{{ artikel.teaser or artikel.titel }}{% endblock %}
+{% block content %}
+{{ m.page_hero(artikel.titel, [("/aktuelles/", "Aktuelles"), (None, artikel.datum|datum_de)]) }}
+<section class="section white">
+  <div class="wrap">
+    {% if artikel.bild %}<figure class="article-hero-img" data-wipe><img src="{{ artikel.bild }}" alt=""></figure>{% endif %}
+    <div class="statement-row">
+      <span class="label">{{ artikel.datum|datum_de }}</span>
+      <div>
+        <div class="prose">{{ artikel.inhalt|richtext }}</div>
+        <a class="link-arrow" href="/aktuelles/" style="color:var(--navy);margin-top:30px">Alle Neuigkeiten {{ m.arrow_up() }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

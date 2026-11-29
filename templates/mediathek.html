@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Mediathek | {{ site.kurzname }}{% endblock %}
+{% block content %}
+{{ m.page_hero("Media|thek", [(None, "Mediathek")], seite.einleitung) }}
+<section class="section paper">
+  <div class="wrap">
+    <div class="videos">
+      {% for v in seite.videos %}{{ m.video_card(v) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}{{ site.kurzname }} | Generalunternehmer für schlüsselfertiges Bauen in Nordhorn{% endblock %}
+{% block content %}
+
+<section class="hero dark blueprint">
+  <div class="hero-coords mono" aria-hidden="true">
+    <span>52°26′ N · 7°04′ E</span>
+    <span>Nordhorn</span>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-title">
+      <span class="label">{{ start.hero_oberzeile }}</span>
+      {% set teile = start.hero_titel.split(' ', 1) %}
+      <h1 class="display"><span class="line"><span>{{ teile[0] }}</span></span>{% if teile|length > 1 %}<span class="line"><span class="accent">{{ teile[1] }}</span></span>{% endif %}</h1>
+    </div>
+    <div class="hero-text">
+      <p class="lead">{{ start.hero_text }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="/kontakt/">Projekt besprechen {{ m.arrow() }}</a>
+        <a class="btn btn-line" href="/leistungen/">Leistungen</a>
+      </div>
+    </div>
+
+    <div class="plan" aria-hidden="true">
+      <svg viewBox="0 0 680 400">
+        <!-- Bemassung oben -->
+        <path class="draw thin" pathLength="1" style="--d:0" d="M80 70 H600 M80 62 V78 M600 62 V78"/>
+        <text x="340" y="56" text-anchor="middle" class="fill-in" style="--d:.6">schlüsselfertig</text>
+        <!-- Gelaende -->
+        <path class="draw thin" pathLength="1" style="--d:.1" d="M10 330 H670"/>
+        <!-- Baukoerper -->
+        <path class="draw" pathLength="1" style="--d:.2" d="M80 330 V140 H600 V330"/>
+        <path class="draw" pathLength="1" style="--d:.45" d="M70 140 H610 M70 128 H610 M70 128 V140 M610 128 V140"/>
+        <!-- Fensterband links -->
+        <path class="draw thin" pathLength="1" style="--d:.7" d="M104 168 h44 v38 h-44 Z M160 168 h44 v38 h-44 Z M216 168 h44 v38 h-44 Z"/>
+        <!-- Vordach und Eingang -->
+        <path class="draw" pathLength="1" style="--d:.8" d="M250 215 H470 V228 H250 Z"/>
+        <path class="draw thin" pathLength="1" style="--d:.95" d="M266 228 V330 M454 228 V330"/>
+        <path class="draw" pathLength="1" style="--d:1.05" d="M300 330 V246 H420 V330 M360 246 V330"/>
+        <!-- Fensterband rechts -->
+        <path class="draw thin" pathLength="1" style="--d:1.1" d="M300 168 h44 v38 h-44 Z M356 168 h44 v38 h-44 Z M412 168 h44 v38 h-44 Z"/>
+        <!-- Logo-Kreis an der Fassade -->
+        <circle class="draw white" pathLength="1" style="--d:1.25" cx="540" cy="232" r="38"/>
+        <!-- Bemassung rechts -->
+        <path class="draw thin" pathLength="1" style="--d:1.3" d="M640 140 V330 M632 140 H648 M632 330 H648"/>
+        <text x="660" y="235" class="fill-in" style="--d:1.5" transform="rotate(90 660 235)" text-anchor="middle">termintreu</text>
+        <!-- Bemassung links -->
+        <path class="draw thin" pathLength="1" style="--d:1.35" d="M40 140 V330 M32 140 H48 M32 330 H48"/>
+        <text x="24" y="235" class="fill-in" style="--d:1.55" transform="rotate(-90 24 235)" text-anchor="middle">qualität</text>
+        <!-- Die Linie aus dem Logo, der Punkt landet punktgenau -->
+        <path class="draw white" pathLength="1" style="--d:1.6" d="M0 246 H580"/>
+        <g class="fill-in" style="--d:2.1">
+          <circle class="target" cx="580" cy="246" r="13" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M580 226 V236 M580 256 V266 M560 246 H570 M590 246 H600" stroke="currentColor" stroke-width="1"/>
+        </g>
+        <circle class="traveller" r="6" fill="#fff"/>
+        <text x="600" y="282" class="fill-in" style="--d:3.4">punktgenau</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap hero-bottom mono">
+    <span>Neu- und Erweiterungsbau · Schlüsselfertig</span>
+    <a class="scroll-hint" href="#start-intro"><i></i>Scrollen</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for i in range(2) %}{% for wort in start.laufband %}<span>{{ wort }}</span>{% endfor %}{% endfor %}
+  </div>
+</div>
+
+<section class="section paper" id="start-intro">
+  <div class="wrap statement-row">
+    <span class="label">Das Unternehmen</span>
+    <div>
+      <p class="statement" data-words>{{ start.statement }}</p>
+      <a class="link-arrow" href="/unternehmen/" style="color:var(--navy);margin-top:24px">Mehr über uns {{ m.arrow_up() }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section white" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" style="padding-top:clamp(60px,8vw,110px)">
+      <span class="label">Leistungen</span>
+      <h2 class="h2" style="color:var(--navy)">Worauf wir<br>uns verstehen</h2>
+      <p>{{ leistungen.einleitung }}</p>
+    </div>
+    <ul class="svc-list">
+      {% for l in leistungen.leistungen %}
+      <li class="svc" data-img="{{ l.bild }}" data-reveal style="--delay:{{ loop.index0 * 0.08 }}s">
+        <a class="svc-row" href="/leistungen/#leistung-{{ loop.index }}">
+          <h3>{{ l.titel }}</h3>
+          <div><span class="mono">{{ l.kurz }}</span><p>{{ l.text }}</p></div>
+          <span class="arrow">{{ m.arrow() }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="float-img" aria-hidden="true"><img src="" alt=""></div>
+</section>
+
+<section class="hscroll dark blueprint" aria-label="Einblicke">
+  <div class="hscroll-sticky">
+    <div class="hscroll-head">
+      <div>
+        <span class="label">Einblicke</span>
+        <h2 class="h2" style="margin:18px 0 0">Kurze Wege.<br><span class="outline">Klare Absprachen.</span></h2>
+      </div>
+    </div>
+    <div class="hscroll-track">
+      {% for e in start.einblicke %}
+      <figure><img src="{{ e.bild }}" alt="{{ e.text }}" loading="lazy"><figcaption>{{ e.text }}</figcaption></figure>
+      {% endfor %}
+    </div>
+    <div class="hscroll-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Ansprechpartner</span>
+      <h2 class="h2" style="color:var(--navy)">Feste Gesichter<br>für Ihr Projekt</h2>
+      <p>{{ team.einleitung }}</p>
+    </div>
+    <div class="people">
+      {% for p in team.gruppen[0].personen %}<div data-reveal style="--delay:{{ loop.index0 * 0.1 }}s">{{ m.person_card(p) }}</div>{% endfor %}
+      {% for p in team.gruppen[1].personen[:2] %}<div data-reveal style="--delay:{{ (loop.index0 + 2) * 0.1 }}s">{{ m.person_card(p) }}</div>{% endfor %}
+    </div>
+    <p style="margin-top:40px"><a class="btn btn-dark" href="/team/">Das ganze Team {{ m.arrow() }}</a></p>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(48px,7vw,100px)">
+    <div>
+      <span class="label">Karriere</span>
+      <h2 class="h2" style="color:var(--navy);margin:18px 0 30px">Wir suchen<br>Verstärkung</h2>
+      {% for j in jobs %}{{ m.job_row(j) }}{% else %}<p>Aktuell keine offenen Stellen. Initiativbewerbungen sind willkommen.</p>{% endfor %}
+      <a class="link-arrow" href="/karriere/" style="color:var(--navy);margin-top:12px">Zur Karriereseite {{ m.arrow_up() }}</a>
+    </div>
+    <div>
+      <span class="label">Aktuelles</span>
+      <h2 class="h2" style="color:var(--navy);margin:18px 0 30px">Neues von<br>MB</h2>
+      {% for n in news[:1] %}{{ m.news_card(n) }}{% endfor %}
+      <a class="link-arrow" href="/aktuelles/" style="color:var(--navy);margin-top:28px">Alle Neuigkeiten {{ m.arrow_up() }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

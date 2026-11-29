@@ -1,0 +1,39 @@
+{
+  "hero_oberzeile": "Generalunternehmer aus Nordhorn",
+  "hero_titel": "Punktgenau bauen.",
+  "hero_text": "Wir verwirklichen für unsere Kunden, was für sie zählt: schlüsselfertig, termintreu und mit hoher Qualität in der Ausführung.",
+  "laufband": [
+    "Fachmarktzentren",
+    "Einzelhandel",
+    "Soziale Einrichtungen",
+    "Neu- und Erweiterungsbau",
+    "Schlüsselfertig"
+  ],
+  "statement": "Unser Fokus liegt im Neu- und Erweiterungsbau von Einzelhandelsgeschäften und Fachmarktzentren sowie in der Erstellung von sozialen Einrichtungen. Hierbei verfügen wir über langjährige Erfahrung im Bereich des schlüsselfertigen Bauens.",
+  "einblicke": [
+    {
+      "bild": "/assets/uploads/fotos/buero-offen.jpg",
+      "text": "Offener Bürobereich"
+    },
+    {
+      "bild": "/assets/uploads/fotos/team-whiteboard.jpg",
+      "text": "Planbesprechung im Team"
+    },
+    {
+      "bild": "/assets/uploads/fotos/planung-bildschirm.jpg",
+      "text": "Planung am Bildschirm"
+    },
+    {
+      "bild": "/assets/uploads/fotos/buero-innen.jpg",
+      "text": "Heller Arbeitsbereich mit Oberlicht"
+    },
+    {
+      "bild": "/assets/uploads/fotos/mb-jacke.jpg",
+      "text": "Unterwegs für unsere Kunden"
+    },
+    {
+      "bild": "/assets/uploads/fotos/gebaeude.jpg",
+      "text": "Bürogebäude"
+    }
+  ]
+}

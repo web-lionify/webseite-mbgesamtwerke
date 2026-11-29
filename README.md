@@ -1,10 +1,14 @@
 # mbgesamtwerke.lionify.de
 
-Webseite für https://mbgesamtwerke.lionify.de. Inhalte liegen in `public/`.
+Webseite für https://mbgesamtwerke.lionify.de. Inhalte liegen als JSON in `content/`, Vorlagen in `templates/`, Design in `static/`. Aufbau siehe [CLAUDE.md](CLAUDE.md).
 
 - Nur Branch `main` → https://mbgesamtwerke.lionify.de (kein Staging)
-- Jeder Push auf `main` startet den Workflow **Deploy**. Er lädt per FTPS nur geänderte Dateien hoch.
-- Lokale Vorschau: `python3 -m http.server 8090 -d public` → http://localhost:8090
+- Jeder Push auf `main` startet den Workflow **Deploy**: Seite bauen, dann per FTPS nur geänderte Dateien hochladen.
+- Lokale Vorschau:
+  ```bash
+  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # einmalig
+  .venv/bin/python scripts/serve.py                                     # → http://localhost:8090
+  ```
 
 Wie gearbeitet wird (besprechen → Liste → lokal prüfen → Freigabe → live), steht in [CLAUDE.md](CLAUDE.md). Offene Punkte: [AUFGABEN.md](AUFGABEN.md).
 
@@ -45,3 +49,13 @@ GitHub → Actions → **Deploy** → *Run workflow*. Danach zeigt https://mbges
 - Die Action legt auf dem Server `.ftp-deploy-sync-state.json` ab und vergleicht beim nächsten Mal per Hash. Datei nicht löschen, sonst wird beim nächsten Deploy alles neu hochgeladen.
 - Im Repo gelöschte Dateien werden auch auf dem Server gelöscht. Dateien, die nicht aus dem Repo stammen (z. B. `.htaccess` vom Verzeichnisschutz), bleiben unangetastet.
 - Das Repo ist öffentlich. Zugangsdaten stehen nur in den GitHub-Secrets, nie im Code.
+
+## Redaktionszugang für den Kunden (Pages CMS)
+
+Der Kunde ändert Texte, Bilder, Team, Stellenanzeigen, News und Videos selbst unter https://app.pagescms.org. Die Felder sind in `.pages.yml` festgelegt. Jede Änderung ist ein Commit auf `main` und geht nach etwa einer Minute live.
+
+Einrichtung (einmalig):
+1. https://app.pagescms.org öffnen und mit dem GitHub-Konto anmelden, dem das Repo gehört (bzw. das Zugriff auf `web-lionify` hat).
+2. Pages CMS den Zugriff auf das Repo `web-lionify/webseite-mbgesamtwerke` erlauben (GitHub-App installieren, nur dieses Repo auswählen).
+3. Im Projekt unter **Settings → Collaborators** den Kunden per E-Mail einladen. Der Kunde braucht kein GitHub-Konto, er meldet sich per E-Mail-Link an.
+4. Einmal selbst testen: z. B. eine News anlegen, speichern, nach dem Deploy auf der Seite prüfen.

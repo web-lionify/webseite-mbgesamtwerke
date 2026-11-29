@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Team | {{ site.kurzname }}{% endblock %}
+{% block content %}
+{{ m.page_hero("Unser|Team", [(None, "Team")], seite.einleitung) }}
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="team-filter" role="group" aria-label="Bereich filtern">
+      <button type="button" data-group="alle" aria-pressed="true">Alle</button>
+      {% for g in seite.gruppen %}<button type="button" data-group="g{{ loop.index }}" aria-pressed="false">{{ g.name }}</button>{% endfor %}
+    </div>
+    {% for g in seite.gruppen %}
+    <div class="team-group" data-group="g{{ loop.index }}">
+      <h2>{{ g.name }}</h2>
+      <div class="people">
+        {% for p in g.personen %}<div data-reveal style="--delay:{{ (loop.index0 % 4) * 0.08 }}s">{{ m.person_card(p) }}</div>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

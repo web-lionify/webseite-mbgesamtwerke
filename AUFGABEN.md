@@ -24,10 +24,11 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 - Die alten WordPress-Adressen `/unternehmen/`, `/team/`, `/karriere/`, `/mediathek/`, `/kontakt/` gibt es wieder unter derselben Adresse. Nur noch per `.htaccess` (301) weiterleiten: `/datenschutzerklaerung/` → `/impressum/`, alte PDF-Adressen unter `/wp-content/uploads/…` → neue PDFs
 
 ## Releases
+- v2026.11.29: erste Version auf mbgesamtwerke.lionify.de (Design hell & hochwertig, Plus-Paket, zehn Seiten)
 
 ## Erledigt
 
-### Design hell & hochwertig + Plus-Paket (29.11.2026, lokal)
+### Design hell & hochwertig + Plus-Paket (29.11.2026, live seit v2026.11.29)
 - [x] Drittes Design (Bauplan-Design gefiel nicht): warmes Off-White, Navy, Messing-Akzent, Serifenschrift Fraunces, Bogenfenster als Bildmotiv, runde Teamfotos
 - [x] Effekte: Bildwechsel im Bogenfenster mit drehendem Siegel, Wörter erscheinen beim Scrollen, Leistungskarten stapeln sich, Parallax im Bildraster, weiche Einblendungen, Seitenübergänge
 - [x] Footer nur noch Impressum, Datenschutz, „Webdesign by lionify.de“; der Hinweis steht auch im Impressum

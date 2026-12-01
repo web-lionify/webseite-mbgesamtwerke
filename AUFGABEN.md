@@ -23,12 +23,13 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 - Die alten WordPress-Adressen `/unternehmen/`, `/team/`, `/karriere/`, `/mediathek/`, `/kontakt/` gibt es wieder unter derselben Adresse. Nur noch per `.htaccess` (301) weiterleiten: `/datenschutzerklaerung/` → `/impressum/`, alte PDF-Adressen unter `/wp-content/uploads/…` → neue PDFs
 
 ## Releases
+- v2026.12.01-2: Barrierefreiheit (Kontrast im Statement, Überschriftenfolge auf Aktuelles)
 - v2026.12.01: viertes Design „klar, kräftig, punktgenau“ (Navy, Weiß, Signalgelb), https-Weiterleitung, eigene 404-Seite, Caching per .htaccess
 - v2026.11.29: erste Version auf mbgesamtwerke.lionify.de (Design hell & hochwertig, Plus-Paket, zehn Seiten)
 
 ## Erledigt
 
-### Barrierefreiheit (01.12.2026, lokal, noch nicht live)
+### Barrierefreiheit (01.12.2026, live seit v2026.12.01-2)
 - [x] Lighthouse-Barrierefreiheit lag bei 96: Statement-Text auf der Startseite war vor dem Einblenden zu hell (Kontrast 1,6:1 → jetzt 3,5:1), auf „Aktuelles“ fehlte die Überschriftenebene h2
 - [x] Nach dem Release Lighthouse erneut laufen lassen
 

@@ -7,7 +7,7 @@
   <div class="wrap">
     {% for l in seite.leistungen %}
     <article id="leistung-{{ loop.index }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(40px,6vw,80px) 0;scroll-margin-top:90px">
-      <figure class="arch" data-reveal style="margin:0;aspect-ratio:4/4.6;max-width:480px;{% if loop.index is even %}order:2;justify-self:end{% endif %}">
+      <figure class="shot" data-reveal style="margin:0;aspect-ratio:4/4.6;max-width:480px;{% if loop.index is even %}order:2;justify-self:end{% endif %}">
         {% if l.bild %}<img src="{{ l.bild }}" alt="" loading="lazy">{% endif %}
       </figure>
       <div data-reveal style="--delay:.1s">

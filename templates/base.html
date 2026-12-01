@@ -7,8 +7,7 @@
   <title>{% block title %}{{ site.kurzname }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.firma }} aus Nordhorn: Generalunternehmer für Neu- und Erweiterungsbau von Einzelhandelsgeschäften, Fachmarktzentren und sozialen Einrichtungen. Punktgenau bauen.{% endblock %}">
   {% if not site.suchmaschinen_erlauben %}<meta name="robots" content="noindex">{% endif %}
-  <meta name="theme-color" content="#f4efe6">
-  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#003366">
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ asset('/assets/css/style.css') }}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -38,8 +37,8 @@
   </main>
 
   {% block cta %}
-  <section class="section navy cta">
-    <div class="halo" aria-hidden="true"></div>
+  <section class="section signal cta">
+    <div class="mark" aria-hidden="true"></div>
     <div class="wrap">
       <span class="eyebrow">Ihr Bauvorhaben</span>
       <h2 class="title-l">Lassen Sie uns über Ihr <em>Projekt</em> sprechen.</h2>

@@ -5,7 +5,6 @@
 {# Kopf fuer Unterseiten. Im Titel trennt | die Zeilen, *Wort* wird kursiv. #}
 {% macro page_hero(titel, crumbs=[], lead="") %}
 <section class="page-hero">
-  <div class="orb" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Brotkrumen">
       <a href="/">Start</a>
@@ -14,6 +13,7 @@
     <h1>{% for line in titel.split('|') %}<span class="ln"><span>{{ line|kursiv }}</span></span>{% endfor %}</h1>
     {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
   </div>
+  <div class="mark" aria-hidden="true"></div>
 </section>
 {% endmacro %}
 

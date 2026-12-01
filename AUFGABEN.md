@@ -27,6 +27,11 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 
 ## Erledigt
 
+### Viertes Design „klar, kräftig, punktgenau“ (01.12.2026, lokal, noch nicht live)
+- [x] Weiche Farben ersetzt: Navy, Weiß, Signalgelb; kantige Formen, kräftige Groteskschrift (Serifenschrift entfernt)
+- [x] Logo-Motiv Linie mit Punkt, Sucherecken an Bildern, gelbes Kontaktband, Navy-Footer
+- [x] Vorheriges Design (hell & hochwertig) bleibt im Git (Release v2026.11.29) und lässt sich zurückholen
+
 ### Server-Einstellungen (29.11.2026, lokal, noch nicht live)
 - [x] `static/.htaccess`: http → https (301, Pfad bleibt), eigene 404-Seite „Knapp daneben“, kein Verzeichnis-Listing, Caching (HTML frisch, CSS/JS/Schriften 1 Jahr, Bilder 1 Monat)
 - [x] Mit lokalem Apache getestet. Nach dem Release live prüfen: `http://mbgesamtwerke.lionify.de/team/` → eine Weiterleitung auf https, unbekannte Adresse → „Knapp daneben“ mit Status 404
@@ -42,6 +47,7 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 
 ### Verworfene Entwürfe (29.11.2026)
 - One-Pager im ersten Design (Commit 88f7ce8)
+- Design „hell, ruhig, hochwertig“ mit Bogenfenstern (Commit 8365d77, live als v2026.11.29)
 - Design „Bauplan“, dunkel mit Raster (Commit c6274f4)
 
 - [x] Repo eingerichtet: Platzhalterseite, FTP-Deploy, Secrets-Script (29.11.2026)

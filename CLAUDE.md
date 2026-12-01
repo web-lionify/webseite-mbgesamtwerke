@@ -45,9 +45,9 @@ Secrets richtet `scripts/setup-secrets.sh` ein.
    **Achtung CMS:** Änderungen des Kunden im Redaktionszugang sind Commits auf `main` und gehen sofort live. Vor jedem Push deshalb `git pull --rebase`. Inhalte in `content/` nur ändern, wenn es zur Aufgabe gehört, damit wir dem Kunden nichts überschreiben.
 6. **Nachfragen.** Wenn lokal Commits liegen, die noch nicht auf `origin/main` (also nicht live) sind, regelmäßig fragen, ob veröffentlicht werden soll (`git log origin/main..main --oneline`).
 
-## Design (hell, ruhig, hochwertig)
+## Design (klar, kräftig, punktgenau)
 
-Warmes Off-White (`--cream`, `--paper`), Navy aus dem Logo, Akzent Messing (`--brass`). Überschriften in Fraunces (Serif, `*Wort*` im CMS-Titel wird kursiv in Messing), Text in Manrope. Bildmotiv: Bogenfenster (`.arch`), runde Teamfotos. Effekte: Bildwechsel im Bogenfenster, Wörter erscheinen beim Scrollen, Leistungskarten stapeln sich beim Scrollen, Parallax im Bildraster, weiche Einblendungen, Seitenübergänge. Alles respektiert `prefers-reduced-motion`.
+Navy aus dem Logo (`--navy`, `--navy-deep`), reines Weiß, kühles Hellgrau (`--mist`), Akzent Signalgelb (`--signal`). Kantige Formen, eine Schrift: Manrope (Überschriften 800). `*Wort*` im CMS-Titel bekommt auf Weiß einen gelben Balken, auf Navy wird es gelb. Motiv: Linie mit Punkt aus dem Logo (Oberzeilen, Unterseiten-Kopf, Kontaktband), Sucherecken an Bildern (`.shot`), versetzte gelbe Flächen. Teamfotos rund (Fotos sind rund zugeschnitten). Effekte: Bildwechsel im Hero, Wörter erscheinen beim Scrollen, Leistungskarten stapeln sich, Parallax im Bildraster, Einblendungen, Seitenübergänge. Alles respektiert `prefers-reduced-motion`.
 
 **Footer:** nur Impressum, Datenschutz und „Webdesign by lionify.de“, sonst nichts. „Webdesign by lionify.de“ steht auch am Ende des Impressums (fest in `templates/rechtlich.html`, nicht im CMS).
 

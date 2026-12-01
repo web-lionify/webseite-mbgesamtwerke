@@ -21,21 +21,19 @@
       </ul>
     </div>
     <div class="hero-visual">
-      <div class="arch slides">
+      <div class="shot slides">
         {% for b in start.hero_bilder %}<img src="{{ b }}" alt=""{% if loop.first %} class="on" fetchpriority="high"{% else %} loading="lazy"{% endif %}>{% endfor %}
       </div>
-      <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><defs><path id="kreis" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#kreis">punktgenau bauen · Nordhorn ·</textPath></text></svg>
-        <span class="core"><img src="/assets/logo.png" alt="" width="720" height="466"></span>
-      </div>
+      <div class="badge" aria-hidden="true"><span class="b1">Schlüsselfertig</span><span class="b2">aus einer Hand · Nordhorn</span></div>
     </div>
   </div>
 </section>
 
 <section class="section paper">
   <div class="wrap">
+    <span class="eyebrow">Wer wir sind</span>
     <p class="statement" data-words>{{ start.statement }}</p>
-    <p style="text-align:center;margin-top:40px"><a class="link" href="/unternehmen/">Mehr über uns {{ m.arrow() }}</a></p>
+    <p class="statement-more"><a class="link" href="/unternehmen/">Mehr über uns {{ m.arrow() }}</a></p>
   </div>
 </section>
 
@@ -76,7 +74,7 @@
   </div>
 </section>
 
-<section class="section white">
+<section class="section cream">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Ansprechpartner</span>

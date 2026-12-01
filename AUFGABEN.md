@@ -28,6 +28,10 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 
 ## Erledigt
 
+### Barrierefreiheit (01.12.2026, lokal, noch nicht live)
+- [x] Lighthouse-Barrierefreiheit lag bei 96: Statement-Text auf der Startseite war vor dem Einblenden zu hell (Kontrast 1,6:1 → jetzt 3,5:1), auf „Aktuelles“ fehlte die Überschriftenebene h2
+- [x] Nach dem Release Lighthouse erneut laufen lassen
+
 ### Viertes Design „klar, kräftig, punktgenau“ (01.12.2026, live seit v2026.12.01)
 - [x] Weiche Farben ersetzt: Navy, Weiß, Signalgelb; kantige Formen, kräftige Groteskschrift (Serifenschrift entfernt)
 - [x] Logo-Motiv Linie mit Punkt, Sucherecken an Bildern, gelbes Kontaktband, Navy-Footer

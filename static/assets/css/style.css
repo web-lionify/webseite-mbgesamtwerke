@@ -40,6 +40,7 @@ h1, h2, h3, h4 { margin: 0 0 .5em; font-family: var(--sans); font-weight: 800; l
 em, .it { font-style: normal; color: inherit; background: linear-gradient(transparent 64%, var(--signal) 64%, var(--signal) 92%, transparent 92%); padding: 0 .05em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .navy em, .hero em, .page-hero em { color: var(--signal); background: none; padding: 0; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--navy); color: #fff; padding: 10px 16px; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
@@ -186,7 +187,8 @@ em, .it { font-style: normal; color: inherit; background: linear-gradient(transp
 
 /* ---------- Statement ---------- */
 .statement { font-size: clamp(1.6rem, 3.4vw, 2.9rem); line-height: 1.22; font-weight: 800; letter-spacing: -.035em; color: var(--navy); max-width: 32ch; margin: 0; }
-.statement .w { color: #c3ccd7; transition: color .4s; }
+/* Auch vor dem Einblenden mind. 3:1 Kontrast (grosse Schrift), damit der Text lesbar bleibt */
+.statement .w { color: #7c8a9b; transition: color .4s; }
 .statement .w.on { color: var(--navy); }
 .statement-more { margin: 40px 0 0; }
 

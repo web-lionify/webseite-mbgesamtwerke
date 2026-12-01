@@ -23,16 +23,17 @@ Paket: **Plus** (bis zu 10 Unterseiten, Animationen & Effekte, Team/News, Redakt
 - Die alten WordPress-Adressen `/unternehmen/`, `/team/`, `/karriere/`, `/mediathek/`, `/kontakt/` gibt es wieder unter derselben Adresse. Nur noch per `.htaccess` (301) weiterleiten: `/datenschutzerklaerung/` → `/impressum/`, alte PDF-Adressen unter `/wp-content/uploads/…` → neue PDFs
 
 ## Releases
+- v2026.12.01: viertes Design „klar, kräftig, punktgenau“ (Navy, Weiß, Signalgelb), https-Weiterleitung, eigene 404-Seite, Caching per .htaccess
 - v2026.11.29: erste Version auf mbgesamtwerke.lionify.de (Design hell & hochwertig, Plus-Paket, zehn Seiten)
 
 ## Erledigt
 
-### Viertes Design „klar, kräftig, punktgenau“ (01.12.2026, lokal, noch nicht live)
+### Viertes Design „klar, kräftig, punktgenau“ (01.12.2026, live seit v2026.12.01)
 - [x] Weiche Farben ersetzt: Navy, Weiß, Signalgelb; kantige Formen, kräftige Groteskschrift (Serifenschrift entfernt)
 - [x] Logo-Motiv Linie mit Punkt, Sucherecken an Bildern, gelbes Kontaktband, Navy-Footer
 - [x] Vorheriges Design (hell & hochwertig) bleibt im Git (Release v2026.11.29) und lässt sich zurückholen
 
-### Server-Einstellungen (29.11.2026, lokal, noch nicht live)
+### Server-Einstellungen (29.11.2026, live seit v2026.12.01)
 - [x] `static/.htaccess`: http → https (301, Pfad bleibt), eigene 404-Seite „Knapp daneben“, kein Verzeichnis-Listing, Caching (HTML frisch, CSS/JS/Schriften 1 Jahr, Bilder 1 Monat)
 - [x] Mit lokalem Apache getestet. Nach dem Release live prüfen: `http://mbgesamtwerke.lionify.de/team/` → eine Weiterleitung auf https, unbekannte Adresse → „Knapp daneben“ mit Status 404
 
